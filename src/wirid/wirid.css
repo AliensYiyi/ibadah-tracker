@@ -1,0 +1,190 @@
+.wirid-entry {
+  width: 100%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid #cce7db;
+  border-radius: 17px;
+  background: linear-gradient(107deg, #e0f2e9, #f1faf5);
+  color: #104d45;
+  text-align: left;
+}
+.wirid-entry .wirid-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: #126557;
+  color: #e1fae8;
+}
+.wirid-entry strong { display: block; font-size: .96rem; line-height: 1.35; }
+.wirid-entry small { display: block; margin-top: 3px; font-size: .79rem; color: #456e62; }
+.wirid-entry span:last-child { font-size: 1.55rem; line-height: 1; }
+.wirid-entry:active { background: #cee9db; }
+body:has(.wirid-dialog[open]) { overflow: hidden; }
+.wirid-dialog {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  margin: auto;
+  width: min(100%, 580px);
+  height: min(92vh, 920px);
+  height: min(92dvh, 920px);
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 24px;
+  color: #163f39;
+  background: #f4f8f6;
+  overscroll-behavior: contain;
+  overflow: hidden;
+}
+.wirid-dialog::backdrop { background: #062c2aca; }
+.wirid-body {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  --space: clamp(13px, 4vw, 23px);
+  --arabic-size: 1.8rem;
+}
+.wirid-body.wirid-large { --arabic-size: 2.23rem; }
+.wirid-body :is(h2, h3, p) { margin: 0; }
+.wirid-body button {
+  min-height: 44px;
+  border: none;
+  color: #125c4f;
+  font-size: .9rem;
+  font-weight: 700;
+  background: transparent;
+  touch-action: manipulation;
+  border-radius: 12px;
+}
+.wirid-body button:disabled { cursor: default; }
+.wirid-entry:focus-visible, .wirid-body :is(button, a, summary):focus-visible,
+.wirid-position label:focus-within { outline: 3px solid #d09435; outline-offset: 2px; }
+.wirid-head {
+  padding: calc(16px + env(safe-area-inset-top)) var(--space) 14px;
+  background: linear-gradient(125deg, #0b4946, #147769);
+  color: #fff;
+}
+.wirid-heading, .wirid-position label, .wirid-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+}
+.wirid-heading p { color: #cbeadf; font-size: .73rem; text-transform: uppercase; letter-spacing: .11em; font-weight: 700; }
+.wirid-heading h2 { font: 700 1.6rem 'Playfair Display', Georgia, serif; }
+.wirid-head .wirid-close { color: #fff; background: #ffffff20; font: 400 1.6rem/1 sans-serif; min-width: 44px; border-radius: 50%; }
+.wirid-tabs {
+  display: grid;
+  grid-template-columns: 1.45fr 1.5fr .8fr;
+  margin-top: 14px;
+  gap: 3px;
+  padding: 4px;
+  background: #06312f55;
+  border-radius: 15px;
+}
+.wirid-tabs button { color: #dbf6ef; padding: 6px 2px; font-size: .875rem; }
+.wirid-tabs button[aria-pressed="true"] { color: #0d5146; background: #f5fff9; }
+.wirid-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  outline: none;
+  padding: 0 var(--space) 22px;
+  overflow-wrap: anywhere;
+  -webkit-overflow-scrolling: touch;
+}
+.wirid-position label { position: relative; min-height: 46px; color: #46695f; font-size: .83rem; }
+.wirid-position strong { color: #106054; }
+.wirid-position select {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 16px;
+  cursor: pointer;
+}
+.wirid-position progress { display: block; width: 100%; height: 5px; border: none; accent-color: #17806b; border-radius: 8px; overflow: hidden; }
+.wirid-position progress::-webkit-progress-bar { background: #dcebe4; }
+.wirid-position progress::-webkit-progress-value { background: #17806b; }
+.wirid-scroll h3 { font: 700 1.38rem/1.3 'Playfair Display', Georgia, serif; margin-top: 17px; }
+.wirid-body .wirid-caption, .wirid-reset p { color: #4c6a61; margin-top: 7px; font-size: .9rem; line-height: 1.5; }
+.wirid-options { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 13px; }
+.wirid-options button { padding: 5px 13px; font-size: .82rem; color: #45685e; border: 1px solid #d2e4da; background: #fff; }
+.wirid-options button[aria-pressed="true"] { color: #105b4e; background: #dff1e7; border-color: #bfdfd1; }
+.wirid-passage { margin-bottom: 12px; padding: 16px; border-radius: 18px; background: white; border: 1px solid #deebe4; }
+.wirid-label { font-size: .9rem; color: #166656; margin: 0 0 9px; }
+.wirid-label span { font-size: .81rem; color: #11554d; background: #e1f4e9; padding: 5px 10px; border-radius: 16px; white-space: nowrap; }
+.wirid-passage [lang="ar"] {
+  font-family: 'Geeza Pro', 'Traditional Arabic', 'Noto Naskh Arabic', 'Times New Roman', serif;
+  text-align: right;
+  font-size: var(--arabic-size);
+  line-height: 2.04;
+  font-weight: 400;
+  color: #103b35;
+  overflow-wrap: normal;
+}
+.wirid-passage .wirid-rumi { margin-top: 10px; font-size: 1rem; line-height: 1.65; color: #145f50; font-weight: 600; }
+.wirid-passage .wirid-meaning { padding-top: 11px; margin-top: 11px; font-size: .94rem; line-height: 1.58; color: #45615c; border-top: 1px solid #e3ede8; }
+.wirid-counter {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 46px minmax(0, 1fr) minmax(88px, 37%);
+  text-align: center;
+  gap: 7px;
+  margin-top: 16px;
+  padding: 6px;
+  border-radius: 15px;
+  background: #edf7f1;
+}
+.wirid-counter output { font-variant-numeric: tabular-nums; font-size: 1.3rem; color: #124f44; font-weight: 700; }
+.wirid-counter output span { color: #4e7166; font-size: .94rem; }
+.wirid-counter button { font-size: 1.2rem; min-height: 49px; background: #fff; }
+.wirid-counter button:first-child:disabled { opacity: .54; }
+.wirid-counter button:last-child, .wirid-footer button:last-child { background: #106858; color: white; }
+.wirid-counter button:last-child:disabled { background: #d2ecdd; color: #115a49; font-size: .84rem; }
+.wirid-counter button:active:not(:disabled), .wirid-footer button:active:not(:disabled) { background: #09463d; color: white; }
+.wirid-sources { margin-top: 8px; color: #186658; font-size: .88rem; }
+.wirid-sources summary { font-weight: 700; padding-block: 13px; cursor: pointer; }
+.wirid-sources a { display: block; color: #196956; padding-block: 12px; line-height: 1.45; text-underline-offset: 3px; }
+.wirid-reset { border-top: 1px solid #deebe4; text-align: center; margin-top: 6px; }
+.wirid-reset button { padding: 0 12px; }
+.wirid-footer {
+  padding: 12px var(--space) calc(12px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: .93fr 1.2fr;
+  gap: 10px;
+  background: #fff;
+  border-top: 1px solid #dbe8e1;
+}
+.wirid-footer button { min-height: 50px; background: #e6f2ec; font-size: .95rem; }
+.wirid-footer button:disabled { color: #6b8179; background: #f1f4f3; }
+@media (max-width: 600px) {
+  .wirid-dialog { border-radius: 0; height: 100vh; height: 100dvh; }
+}
+@media (max-width: 375px) {
+  .wirid-entry { gap: 9px; padding-inline: 10px; }
+  .wirid-entry strong { font-size: .875rem; }
+  .wirid-entry .wirid-icon { width: 35px; height: 38px; }
+  .wirid-entry small { font-size: .75rem; }
+  .wirid-tabs button { font-size: .8rem; }
+  .wirid-passage { padding: 13px; }
+  .wirid-options button { padding-inline: 9px; }
+  .wirid-counter { gap: 4px; grid-template-columns: 44px 1fr minmax(82px, 35%); }
+}
+@media (max-height: 490px) {
+  .wirid-dialog { height: 100dvh; border-radius: 0; }
+  .wirid-heading p { display: none; }
+  .wirid-heading h2 { font-size: 1.15rem; }
+  .wirid-head { padding-block: 5px; }
+  .wirid-tabs { margin-top: 4px; padding: 2px; }
+  .wirid-footer { padding-block: 6px; }
+  .wirid-footer button { min-height: 44px; }
+}

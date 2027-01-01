@@ -1,0 +1,152 @@
+.qr-page {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 650px;
+  margin: 0 auto;
+  --leaf: #11695c;
+  --ink: #133f3a;
+  --muted: #4f7067;
+  --line: #dfebe5;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.qr-page :is(h3, p, ol) { margin: 0; }
+.qr-page h3 { font: 700 1.24rem/1.32 'Playfair Display', Georgia, serif; }
+.qr-page :is(button, a, summary) { min-height: 44px; font-weight: 700; touch-action: manipulation; }
+.qr-page button { border: 0; background: transparent; color: var(--leaf); padding: 0; }
+.qr-page a { text-decoration: none; color: var(--leaf); }
+.qr-page :is(button, a, summary, input, select, textarea):focus-visible {
+  outline: 3px solid #cf9035;
+  outline-offset: 2px;
+}
+.qr-page :is(input:not([type="checkbox"]), select, textarea) { font-size: 16px; min-width: 0; width: 100%; min-height: 46px; }
+.qr-page :is(button, input):disabled { opacity: .5; cursor: default; }
+.qr-page :is(summary, select) { cursor: pointer; }
+.qr-page .qr-note, .verse-preview { font-size: .865rem; line-height: 1.5; color: var(--muted); }
+.qr-page .qr-note { margin-top: 6px; }
+.qr-panel { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 19px; padding: 18px; }
+.qr-title, .qr-numbers, .qr-log, .qr-past {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qr-title button, .qr-text-button { font-size: .88rem; flex-shrink: 0; }
+.qr-page .qr-main-button {
+  border-radius: 13px;
+  min-height: 48px;
+  width: 100%;
+  background: var(--leaf);
+  color: #fff;
+  font-size: .97rem;
+  padding: 8px 12px;
+}
+.qr-page .qr-main-button:active:not(:disabled), .verse-stepper button:last-child:active { background: #0a4e46; }
+.qr-page .qr-main-button:disabled { background: #dcebe4; color: #577368; opacity: 1; }
+
+.qr-start { border-top: 4px solid var(--leaf); }
+.qr-start form { display: grid; gap: 12px; margin-top: 17px; grid-template-columns: minmax(0, 1fr); }
+.qr-start label { display: grid; gap: 6px; font-size: .89rem; font-weight: 700; }
+.qr-start :is(select, input) { font-weight: 500; }
+.qr-start [aria-live]:empty { display: none; }
+.qr-page .qr-first { width: 100%; margin-top: 6px; }
+.qr-restart { margin-top: 12px; padding: 14px 10px 2px; background: #f2f8f5; border-radius: 12px; text-align: center; font-size: .9rem; }
+.qr-restart button { margin-inline: 9px; }
+.qr-page .verse-error { font-size: .88rem; color: #953f2a; }
+.qr-page :is(input, select)[aria-invalid="true"] { border-color: #bc624c; }
+
+.qr-hero {
+  background: radial-gradient(ellipse at 100% 20%, #28988366, transparent 65%), linear-gradient(125deg, #094743, #106b60);
+  color: #fff;
+  padding: 14px 19px 5px;
+  border-radius: 21px;
+  box-shadow: 0 8px 20px #164b3914;
+}
+.qr-hero .qr-eyebrow { display: flex; align-items: center; gap: 8px; text-transform: uppercase; font-size: .72rem; font-weight: 700; letter-spacing: .11em; color: #d1eee1; }
+.qr-hero .qr-title button { padding: 0 12px; background: #ffffff1a; border-radius: 14px; color: #fff; }
+.qr-hero p { font-size: .82rem; color: #d1eee1; margin: 9px 0 4px; }
+.qr-hero h3 { font-size: clamp(1.35rem, 6vw, 1.85rem); overflow-wrap: anywhere; }
+.qr-hero h3 span { white-space: nowrap; }
+.qr-track { height: 7px; border-radius: 9px; background: #ffffff2c; margin: 17px 0 7px; overflow: hidden; }
+.qr-track > span { display: block; background: #c1f1d2; border-radius: inherit; height: 100%; }
+.qr-numbers { font-size: .82rem; color: #ddf3e8; }
+.qr-numbers strong { color: #fff; }
+.qr-hero :is(.qr-continue, .qr-reread), .qr-daily-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  font-size: .93rem;
+}
+.qr-page a svg { flex-shrink: 0; }
+.qr-hero .qr-continue {
+  width: 100%;
+  background: #def5e6;
+  margin-top: 16px;
+  padding: 10px 8px;
+  min-height: 49px;
+  color: #0d5349;
+  line-height: 1.4;
+  border-radius: 13px;
+}
+.qr-hero .qr-reread { color: #ddf7ea; font-size: .82rem; }
+.qr-hero .qr-continue:last-child { margin-bottom: 13px; }
+.qr-past { padding: 3px 13px; border-radius: 12px; background: #fff3df; font-size: .86rem; color: #794812; }
+.qr-page .qr-saved { color: #11584c; margin: -3px 3px; line-height: 1.45; font-size: .86rem; font-weight: 600; }
+
+.verse-form-title { display: flex; align-items: baseline; justify-content: space-between; gap: 5px 12px; flex-wrap: wrap; }
+.verse-form-title label { font-weight: 700; font-size: 1rem; }
+.verse-form-title span { font-size: .84rem; color: var(--muted); }
+.verse-stepper { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 10px; align-items: center; margin: 14px 0 10px; }
+.verse-stepper button { border-radius: 15px; background: #e4f3eb; min-height: 56px; font-size: 1.75rem; }
+.verse-stepper button:last-child { color: white; background: var(--leaf); }
+.verse-stepper > div { text-align: center; position: relative; }
+.qr-page .verse-stepper input[type="text"] { padding: 3px 4px 18px; font-size: 1.65rem; font-weight: 700; text-align: center; color: var(--ink); border-radius: 15px; height: 64px; }
+.verse-stepper > div span { position: absolute; bottom: 6px; left: 0; right: 0; color: var(--muted); pointer-events: none; font-size: .8rem; }
+.verse-presets { display: grid; gap: 7px; grid-template-columns: .78fr .78fr 2.5fr; }
+.verse-presets button { background: #f2f8f5; font-size: .865rem; padding: 4px; border-radius: 11px; }
+.verse-preview { padding: 11px 0; }
+.verse-preview strong { color: #145a50; }
+.qr-include { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; color: var(--ink); }
+.qr-include input { flex-shrink: 0; width: 22px; height: 22px; accent-color: var(--leaf); margin: 0; }
+
+.qr-week .qr-title strong { display: inline-flex; align-items: center; white-space: nowrap; gap: 4px; color: #98500d; font-size: .96rem; padding: 6px 10px; border-radius: 20px; background: #fff2da; }
+.qr-week ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); list-style: none; padding: 0; margin: 13px -4px; }
+.qr-week li { display: grid; justify-items: center; gap: 7px; color: var(--muted); font-size: .76rem; }
+.qr-week li span { background: #edf4f0; display: grid; place-items: center; width: min(33px, 88%); aspect-ratio: 1; border-radius: 50%; font-size: .8rem; font-weight: 700; }
+.qr-week .qr-active-day { color: white; background: var(--leaf); }
+.qr-week li[aria-current] span { outline: 1.5px solid #25806d; outline-offset: 2px; }
+.qr-routines { padding-bottom: 5px; }
+.qr-routines .qr-title > span { color: var(--leaf); font-size: .85rem; font-weight: 700; }
+.qr-routines > .qr-note { margin-bottom: 13px; }
+.qr-surah { border-top: 1px solid var(--line); }
+.qr-surah summary { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 14px 0; }
+.qr-surah summary::-webkit-details-marker { display: none; }
+.qr-surah-num { border-radius: 12px; display: grid; place-items: center; aspect-ratio: 1; background: #e3f3eb; color: var(--leaf); font-size: .82rem; }
+.qr-surah-num.qr-done { background: var(--leaf); color: #fff; }
+.qr-surah small { display: block; font-size: .79rem; margin-top: 3px; color: var(--muted); font-weight: 500; }
+.qr-expand { font-size: .8rem; display: flex; gap: 6px; color: var(--leaf); align-items: center; }
+.qr-expand b { font-size: 1rem; line-height: 1; }
+.qr-surah[open] .qr-expand b { transform: rotate(180deg); }
+.qr-daily-body { margin: 0 0 15px; }
+.qr-daily-link { border-radius: 12px; background: #e3f3eb; padding: 6px; }
+.qr-daily-body .verse-form { padding-top: 14px; }
+.qr-journal .qr-title strong { color: var(--leaf); font-size: .92rem; }
+.qr-log { padding: 10px 0; color: #365e55; font-size: .86rem; border-top: 1px solid var(--line); }
+.qr-journal > .qr-note { margin-bottom: 12px; }
+.qr-log strong { color: var(--leaf); }
+.qr-notes { margin-top: 9px; border-top: 1px solid var(--line); }
+.qr-notes summary { padding-top: 13px; font-size: .9rem; color: var(--leaf); }
+.qr-notes label { display: grid; gap: 6px; margin-top: 12px; font-size: .88rem; font-weight: 600; }
+.qr-notes textarea { resize: vertical; margin-top: 8px; }
+@media (max-width: 370px) {
+  .qr-panel { padding: 15px 13px; }
+  .qr-hero { padding-inline: 15px; }
+  .qr-page .qr-continue { font-size: .86rem; }
+  .qr-routines { padding-bottom: 4px; }
+  .qr-surah summary { grid-template-columns: 31px minmax(0, 1fr) auto; gap: 7px; }
+  .qr-expand { font-size: .75rem; }
+  .verse-presets button { font-size: .8rem; }
+}

@@ -1,0 +1,121 @@
+/* The sky and the mosque share a palette. The timetable keeps a solid reading surface. */
+.prayer-times {
+  --shade: #182c50;
+  --sky: #132341;
+  --horizon: #50679d;
+  --ridge: #203663;
+  --stone: #446094;
+  --dome: #8fb8d6;
+  --trim: #ffdc98;
+  --window: #ffe09a;
+  --time-ink: #fff;
+  --time-detail: #d7e5fc;
+  --time-accent: #ffe2a0;
+  --highlight-ink: #1d2f50;
+}
+
+.prayer-times[data-sky="fajar"] {
+  --shade: #403c69;
+  --sky: #7268a9;
+  --horizon: #ffb6a1;
+  --ridge: #4d4675;
+  --stone: #887fb1;
+  --dome: #ddd0f5;
+  --time-detail: #ede7ff;
+  --time-accent: #ffdfbd;
+  --highlight-ink: #3c335b;
+}
+
+.prayer-times[data-sky="pagi"] {
+  --shade: #d6f3eb;
+  --sky: #70cdd9;
+  --horizon: #ffedb1;
+  --ridge: #146b67;
+  --stone: #73b8a8;
+  --dome: #aff4cd;
+  --trim: #fff5cf;
+  --window: #145853;
+  --time-ink: #123f3d;
+  --time-detail: #2c5755;
+  --time-accent: #0b6058;
+  --highlight-ink: #fff;
+}
+
+.prayer-times[data-sky="tengah-hari"] {
+  --shade: #d9eeff;
+  --sky: #5bb6f4;
+  --horizon: #c8f6fa;
+  --ridge: #245c90;
+  --stone: #659cbd;
+  --dome: #c2f6f9;
+  --trim: #fafff0;
+  --window: #19486b;
+  --time-ink: #153d62;
+  --time-detail: #2d5372;
+  --time-accent: #17568d;
+  --highlight-ink: #fff;
+}
+
+.prayer-times[data-sky="petang"] {
+  --shade: #ffecd1;
+  --sky: #ffab72;
+  --horizon: #ffe8a2;
+  --ridge: #884537;
+  --stone: #ce8059;
+  --dome: #ffda8f;
+  --trim: #fff1ba;
+  --window: #6e372f;
+  --time-ink: #562f24;
+  --time-detail: #744334;
+  --time-accent: #8d411b;
+  --highlight-ink: #fff;
+}
+
+.prayer-times[data-sky="senja"] {
+  --shade: #5d2949;
+  --sky: #88426a;
+  --horizon: #ff8c50;
+  --ridge: #52294b;
+  --stone: #8d4960;
+  --dome: #f6a177;
+  --time-detail: #ffe4e2;
+  --time-accent: #ffdda1;
+  --highlight-ink: #552339;
+}
+
+.time-banner {
+  --art-bottom: 0px;
+  position: relative;
+  isolation: isolate;
+}
+.time-banner::before, .time-art {
+  position: absolute;
+  right: 0;
+  bottom: var(--art-bottom);
+  pointer-events: none;
+}
+.time-banner::before {
+  content: '';
+  z-index: -2;
+  top: 0;
+  left: 0;
+  border-radius: 22px 22px 0 0;
+  background:
+    linear-gradient(0deg, var(--shade), transparent 15%),
+    linear-gradient(90deg, var(--shade) 38%, transparent 83%),
+    linear-gradient(180deg, var(--sky) 4%, var(--horizon) 84%);
+}
+.time-art {
+  z-index: -1;
+  overflow: hidden;
+  width: min(47%, 177px);
+  height: auto;
+  max-height: calc(100% - var(--art-bottom));
+}
+.needs-zone .time-banner { --art-bottom: 62px; }
+.needs-zone .time-art { width: min(45%, 162px); }
+@media (min-width: 851px) {
+  .time-art { width: 195px; }
+  .needs-zone .time-banner { --art-bottom: 0px; }
+  .needs-zone .time-art { width: 215px; }
+}
