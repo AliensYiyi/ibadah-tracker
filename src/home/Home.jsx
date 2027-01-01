@@ -1,5 +1,6 @@
 import { Beads, BookIcon, ChevronIcon, MoonIcon, TickIcon } from '../AppIcons.jsx';
-import { CalendarIcon, FlameIcon, HistoryIcon } from '../PrayerSection.jsx';
+import { FlameIcon, HistoryIcon } from '../PrayerSection.jsx';
+import RecordDatePicker from './RecordDatePicker.jsx';
 import { GuideButton } from '../guide/PrayerGuide.jsx';
 import { completedCount, prayerNames } from '../lib/prayers.js';
 import { dayReading } from '../quran/progress.js';
@@ -33,11 +34,7 @@ export function HomeHeader({ selectedDate, today, selectDate, hijri }) {
       </div>
       <div className="home-date-actions">
         {!isToday && <button type="button" onClick={() => selectDate(today)}>Hari ini</button>}
-        <label className="home-date">
-          <CalendarIcon />
-          <input type="date" aria-label="Tarikh rekod" value={selectedDate} max={today}
-            onChange={event => selectDate(event.target.value)} />
-        </label>
+        <RecordDatePicker selectedDate={selectedDate} today={today} selectDate={selectDate} />
       </div>
     </header>
   );

@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const prefix = 'ibadah-tracker:' + scope + ':';
-const cacheName = prefix + 'v6';
+const cacheName = prefix + 'v7';
 const shell = [
   './', './manifest.webmanifest', './icon.svg',
   './apple-touch-icon.png', './icon-192.png', './icon-512.png',

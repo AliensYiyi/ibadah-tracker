@@ -17,6 +17,7 @@ const vite = await createServer({
 after(() => vite.close());
 const { default: App } = await vite.ssrLoadModule('/src/App.jsx');
 const { default: Home, HomeHeader } = await vite.ssrLoadModule('/src/home/Home.jsx');
+const { RecordMonth } = await vite.ssrLoadModule('/src/home/RecordDatePicker.jsx');
 const { PrayerTimeCard } = await vite.ssrLoadModule('/src/times/PrayerTimes.jsx');
 const render = (component, props) => renderToStaticMarkup(createElement(component, props));
 Object.defineProperty(globalThis, 'localStorage', {
@@ -68,6 +69,26 @@ test('First visit shows a single checklist, both location choices and the daily 
   assert.match(page, /class="mobile-nav-item active" aria-current="page"/);
 });
 
+test('Utama starts with a date button and no native date field or active calendar', () => {
+  for (const selectedDate of [today, yesterday]) {
+    const header = render(HomeHeader, { selectedDate, today });
+    assert.match(header, /<button[^>]+aria-label="Pilih tarikh rekod" aria-haspopup="dialog"/);
+    assert.doesNotMatch(header, /type="date"|autoFocus|<dialog[^>]*\bopen\b|calendar-grid/i);
+  }
+});
+
+test('The record picker marks the selected date and disallows future days and months', () => {
+  const picker = render(RecordMonth, { selectedDate: yesterday, today });
+  assert.match(picker, /aria-label="1 Januari 2027" aria-pressed="true"/);
+  assert.match(picker, /aria-label="2 Januari 2027" aria-pressed="false" aria-current="date">/);
+  assert.match(picker, /aria-label="3 Januari 2027"[^>]*disabled=""/);
+  assert.match(picker, /aria-label="Bulan seterusnya" disabled=""/);
+  assert.equal(picker.match(/class="calendar-day"/g).length, 31);
+  const older = render(RecordMonth, { selectedDate: '2024-02-29', today });
+  assert.match(older, /aria-label="29 Februari 2024" aria-pressed="true"/);
+  assert.doesNotMatch(older, /disabled=""/);
+});
+
 test('The fardu count, streak, total debt and daily qada use the same records as Solat', () => {
   const page = home({
     [today]: createDailyData({
@@ -86,7 +107,6 @@ test('Past records show their own checkboxes, prayer date, reading and dhikr tot
   const header = render(HomeHeader, { selectedDate: yesterday, today });
   assert.match(header, /Rekod harian/);
   assert.match(header, /Hari ini/);
-  assert.match(header, /max="2027-01-02"/);
   const page = home({
     [today]: createDailyData({ dhikr: { count: 25 } }),
     [yesterday]: createDailyData({ prayers: { Subuh: true }, dhikr: { count: 9 },
