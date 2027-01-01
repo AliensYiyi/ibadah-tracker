@@ -1,7 +1,10 @@
 const scope = self.registration.scope;
 const prefix = 'ibadah-tracker:' + scope + ':';
-const cacheName = prefix + 'v5';
-const shell = ['./', './manifest.webmanifest', './icon.svg'].map(path => new URL(path, scope).href);
+const cacheName = prefix + 'v6';
+const shell = [
+  './', './manifest.webmanifest', './icon.svg',
+  './apple-touch-icon.png', './icon-192.png', './icon-512.png',
+].map(path => new URL(path, scope).href);
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
