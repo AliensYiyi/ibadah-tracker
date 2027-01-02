@@ -58,13 +58,7 @@ input:focus, select:focus, textarea:focus { border-color: #61ae96; box-shadow: 0
 .counter-button { width: 44px; height: 44px; border: 0; border-radius: 12px; color: #215c53; background: #dcefe7; font-size: 19px; font-weight: 700; }
 .counter-button.add { color: #fff; background: #126f62; font-size: 16px; }
 .counter-button:disabled { opacity: .45; cursor: default; }
-.form-panel { max-width: 650px; display: grid; gap: 15px; }
 .panel-description { margin: -4px 0 5px; color: #76918a; font-size: 14px; }
-.form-panel label { display: grid; gap: 7px; color: #55756d; font-size: 13px; font-weight: 700; }
-.form-panel textarea { resize: vertical; }
-.check-row { display: flex !important; grid-template-columns: none !important; align-items: center; gap: 9px !important; }
-.check-row input { width: 17px; height: 17px; accent-color: #18816f; }
-.saved-message { color: #32846f; background: #eef9f2; padding: 11px 13px; border-radius: 10px; font-size: 13px; }
 
 @media (max-width: 850px) {
   .app-shell { display: block; min-height: 100dvh; }
@@ -95,7 +89,6 @@ input:focus, select:focus, textarea:focus { border-color: #61ae96; box-shadow: 0
   .qada-row { align-items: center; padding: 10px; gap: 6px; }
   .qada-row > div:first-child { min-width: 0; }
   .qada-counter { flex-shrink: 0; }
-  .form-panel input, .form-panel select, .form-panel textarea { min-height: 44px; }
 }
 
 @media (max-width: 370px) {

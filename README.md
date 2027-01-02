@@ -1,6 +1,6 @@
 # Ibadah Tracker
 
-Aplikasi mudah alih untuk melihat waktu solat dan merekod solat, puasa, bacaan al-Quran dan zikir.
+Aplikasi mudah alih untuk menyemak waktu solat, membaca doa harian serta merekod solat, bacaan al-Quran dan zikir.
 
 ## Cara jalankan dalam VS Code
 
@@ -21,7 +21,7 @@ npm run dev
 - Tekan ikon tarikh di sebelah kanan untuk menukar tarikh rekod. Tekan **Hari ini** untuk kembali. Jadual waktu solat sentiasa mengikut hari semasa di Malaysia.
 - Tarikh Hijrah di sebelah tarikh Masihi mengikut tarikh rekod yang dipilih. Kedua-duanya bertukar bersama pada tengah malam mengikut jam peranti apabila melihat hari ini.
 - Tekan **Kalendar** untuk melihat tarikh yang dipilih. **Baki qada** membuka tarikh tertunggak paling awal dan **Qada hari ini** membuka kaunter untuk merekod qada. Apabila memilih tarikh lama, kaunter itu mengikut tarikh pilihan.
-- Tekan **Wirid & Doa** atau **Kaifiat Solat** untuk membuka panduan. Tekan baris **Al-Quran**, **Zikir** atau **Puasa** untuk mengemas kini amalan pada tarikh itu.
+- Tekan **Wirid & Doa** atau **Kaifiat Solat** untuk membuka panduan. Tekan **Al-Quran** atau **Zikir** untuk mengemas kini rekod pada tarikh itu. Tekan **Doa Harian** untuk membuka koleksi bacaan.
 
 ### Waktu solat
 
@@ -87,6 +87,16 @@ Tekan **Kaifiat Solat** pada tab **Utama** atau **Solat**. Membuka panduan tidak
 **Tahiyat akhir** merangkumi tasyahud dan selawat Ibrahimiyyah dalam satu bacaan. Selawat ialah rukun yang berasingan dan cukup dibaca sekali. Panduan Taubat dan Hajat menyertakan contoh doa pilihan dalam langkah sujud terakhir. Doa juga boleh dibaca dalam sujud lain.
 
 Setiap bacaan Arab disertakan maksud ringkas yang ditulis untuk aplikasi ini. Tekan **Rujukan** untuk menyemak sumber termasuk e-Muallaf dan e-Solat JAKIM, Panduan Qiamullail JAKIM serta huraian daripada pejabat mufti. Nombor halaman PDF mengira kulit buku sebagai halaman pertama. Pautan sumber memerlukan sambungan internet.
+
+## Doa Harian
+
+Buka **Doa Harian** dari Utama atau menu bawah. Tab ini menggantikan Puasa. Rekod puasa lama kekal dalam storan pelayar.
+
+- Cari mengikut aktiviti, kategori atau sebahagian bacaan. Taip **wajaalna** untuk mencari Surah Yasin ayat 9.
+- Tekan bacaan untuk melihat tulisan Arab, lafaz Rumi, maksud Melayu dan pautan sumber. Tekan **Arab A+** untuk membesarkan tulisan atau **Rumi** untuk menyembunyikan dan memaparkan ejaan Rumi.
+- Tekan ikon penanda dan pilih **Disimpan** untuk melihat koleksi peribadi pada peranti itu. Membuka atau menyimpan bacaan tidak mengubah rekod ibadah harian.
+
+Teks bacaan disertakan dalam aplikasi. Pautan rujukan ke Quran.com dan Sunnah.com memerlukan internet. Maksud Melayu diringkaskan untuk memudahkan pemahaman.
 
 ## Zikir harian
 

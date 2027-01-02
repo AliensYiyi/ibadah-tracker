@@ -1,7 +1,7 @@
 {
   "name": "Ibadah Tracker",
   "short_name": "Ibadah",
-  "description": "Rekod solat, puasa, bacaan al-Quran dan zikir harian.",
+  "description": "Rekod solat, bacaan al-Quran dan zikir serta panduan doa harian.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

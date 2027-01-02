@@ -6,6 +6,7 @@ import { createServer } from 'vite';
 import { createDailyData } from '../src/lib/records.js';
 import { prayerHistory, prayerNames } from '../src/lib/prayers.js';
 import { quranHistory } from '../src/quran/progress.js';
+import { readings } from '../src/doa/readings.js';
 import { byCode } from '../src/times/zones.js';
 
 // Use the app's JSX transforms without listening on a port or requesting GPS or network data.
@@ -16,6 +17,7 @@ const vite = await createServer({
 });
 after(() => vite.close());
 const { default: App } = await vite.ssrLoadModule('/src/App.jsx');
+const { default: DoaSection } = await vite.ssrLoadModule('/src/doa/DoaSection.jsx');
 const { default: Home, HomeHeader } = await vite.ssrLoadModule('/src/home/Home.jsx');
 const { RecordMonth } = await vite.ssrLoadModule('/src/home/RecordDatePicker.jsx');
 const { PrayerTimeCard } = await vite.ssrLoadModule('/src/times/PrayerTimes.jsx');
@@ -65,6 +67,8 @@ test('First visit shows a single checklist, both location choices and the daily 
   assert.doesNotMatch(page, /Tidak solat|Tidak ditanda/);
   assert.match(page, /Wirid &amp; Doa/);
   assert.match(page, /Kaifiat Solat/);
+  assert.equal(page.match(/>Doa Harian</g).length, 3);
+  assert.doesNotMatch(page, /Puasa/);
   assert.equal(page.match(/class="home-activity"/g).length, 3);
   assert.match(page, /class="mobile-nav-item active" aria-current="page"/);
 });
@@ -87,6 +91,18 @@ test('The record picker marks the selected date and disallows future days and mo
   const older = render(RecordMonth, { selectedDate: '2024-02-29', today });
   assert.match(older, /aria-label="29 Februari 2024" aria-pressed="true"/);
   assert.doesNotMatch(older, /disabled=""/);
+});
+
+test('The daily collection displays every reading once, with no date field or auto-open dialog', () => {
+  const page = render(DoaSection);
+  assert.match(page, /Doa Harian/);
+  assert.match(page, /Wa Ja‘alnā/);
+  assert.match(page, /Surah Yasin, ayat 9/);
+  assert.match(page, /type="search"/);
+  assert.doesNotMatch(page, /type="date"|<dialog|Puasa/);
+  assert.equal(page.match(/class="doa-item"/g).length, readings.length - 1);
+  assert.equal(page.match(/class="doa-feature"/g).length, 1);
+  assert.doesNotMatch(page, /undefined|TODO/);
 });
 
 test('The fardu count, streak, total debt and daily qada use the same records as Solat', () => {
@@ -115,7 +131,9 @@ test('Past records show their own checkboxes, prayer date, reading and dhikr tot
   assert.match(page, /Solat 1 Jan/);
   assert.match(page, />1\/5</);
   assert.match(page, /3 muka surat/);
-  assert.match(page, /Puasa sunat/);
+  assert.doesNotMatch(page, /Puasa|Belum direkodkan/);
+  assert.match(page, /Doa Harian/);
+  assert.match(page, /20 bacaan/);
   assert.match(page, /9 kali/);
   assert.doesNotMatch(page, /25 kali|Solat hari ini/);
 });

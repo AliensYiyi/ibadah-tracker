@@ -1,8 +1,9 @@
-import { Beads, BookIcon, ChevronIcon, MoonIcon, TickIcon } from '../AppIcons.jsx';
+import { Beads, BookIcon, ChevronIcon, DuaIcon, TickIcon } from '../AppIcons.jsx';
 import { FlameIcon, HistoryIcon } from '../PrayerSection.jsx';
 import RecordDatePicker from './RecordDatePicker.jsx';
 import { GuideButton } from '../guide/PrayerGuide.jsx';
 import { completedCount, prayerNames } from '../lib/prayers.js';
+import { readings } from '../doa/readings.js';
 import { dayReading } from '../quran/progress.js';
 import { hijriDate } from '../times/hijri.js';
 import { PrayerTimeCard, usePrayerTimes } from '../times/PrayerTimes.jsx';
@@ -108,7 +109,7 @@ function Activities({ daily, book, date, changeTab }) {
   const pages = Number(daily.quran.pages);
   const read = total > 0 ? total.toLocaleString('en-MY') + ' ayat' :
     pages > 0 ? pages + ' muka surat' : '0 ayat';
-  const { dhikr, fasting } = daily;
+  const { dhikr } = daily;
   const recorded = dhikr.entries.filter(item => item.manual + item.wirid > 0);
   const zikirLabel = recorded.length > 1 ? recorded.length + ' jenis zikir' : recorded[0]?.name ?? 'Pilih zikir';
   return (
@@ -117,8 +118,8 @@ function Activities({ daily, book, date, changeTab }) {
         value={read} onClick={() => changeTab('Al-Quran')} />
       <Activity title="Zikir" icon={<Beads />} subtitle={zikirLabel}
         value={dhikr.count + ' kali'} onClick={() => changeTab('Zikir')} />
-      <Activity title="Puasa" icon={<MoonIcon />}
-        value={fasting.completed ? fasting.type : 'Belum direkodkan'} onClick={() => changeTab('Puasa')} />
+      <Activity title="Doa Harian" icon={<DuaIcon />} subtitle="Doa dan ayat pilihan"
+        value={readings.length + ' bacaan'} onClick={() => changeTab('Doa Harian')} />
     </section>
   );
 }

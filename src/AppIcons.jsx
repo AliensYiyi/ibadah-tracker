@@ -20,6 +20,16 @@ export function MosqueIcon() {
   );
 }
 
+export function DuaIcon() {
+  return (
+    <Outline>
+      <path d="M9 21H6l-3-5.5V7a1.5 1.5 0 0 1 3 0v5m2 3-1.8-3a1.5 1.5 0 0 1 2.6-1.5l2.2 3.8v5a1.7 1.7 0 0 1-2 1.7Z" />
+      <path d="M15 21h3l3-5.5V7a1.5 1.5 0 0 0-3 0v5m-2 3 1.8-3a1.5 1.5 0 0 0-2.6-1.5L13 14.3v5a1.7 1.7 0 0 0 2 1.7Z" />
+      <path d="m12 1.5.9 2.9 2.6.9-2.6.9L12 9l-.9-2.8-2.6-.9 2.6-.9Z" fill="currentColor" strokeWidth="1" />
+    </Outline>
+  );
+}
+
 export function MoonIcon() {
   return (
     <Outline>

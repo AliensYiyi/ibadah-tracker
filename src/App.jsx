@@ -2,8 +2,9 @@ import { useRef, useState } from 'react';
 import useTracker from './useTracker.js';
 import { qadaCount } from './lib/prayers.js';
 import PrayerSection, { CalendarIcon } from './PrayerSection.jsx';
-import { HomeIcon, MosqueIcon, BookIcon, MoonIcon, Beads } from './AppIcons.jsx';
+import { HomeIcon, MosqueIcon, BookIcon, DuaIcon, Beads } from './AppIcons.jsx';
 import Home from './home/Home.jsx';
+import DoaSection from './doa/DoaSection.jsx';
 import PrayerGuide, { GuideButton } from './guide/PrayerGuide.jsx';
 import WiridReader, { WiridButton } from './wirid/Wirid.jsx';
 import QuranSection from './quran/QuranSection.jsx';
@@ -13,7 +14,7 @@ import { updateDhikr } from './zikir/counts.js';
 const navItems = [
   ['Utama', HomeIcon],
   ['Solat', MosqueIcon],
-  ['Puasa', MoonIcon],
+  ['Doa Harian', DuaIcon],
   ['Al-Quran', BookIcon],
   ['Zikir', Beads],
 ];
@@ -64,13 +65,6 @@ function App() {
     }));
   };
 
-  const updateFasting = (field, value) => {
-    setDaily((current) => ({
-      ...current,
-      fasting: { ...current.fasting, [field]: value },
-    }));
-  };
-
   function recordDhikr(action) {
     setDaily(current => ({ ...current, dhikr: updateDhikr(current.dhikr, action) }));
   }
@@ -106,10 +100,10 @@ function App() {
       </aside>
 
       <main className="main-content">
-        {activeTab !== 'Utama' && (
+        {activeTab !== 'Utama' && activeTab !== 'Doa Harian' && (
           <header className={`topbar ${currentMenu === 'Solat' ? 'solat-header' : ''}`}>
             <div>
-              <p className="eyebrow">{showGuide ? 'Mazhab Syafii' : ['Al-Quran', 'Zikir'].includes(activeTab) ? 'Rekod bacaan' : activeTab === 'Solat' ? 'Ibadah Tracker' : 'Selamat datang'}</p>
+              <p className="eyebrow">{showGuide ? 'Mazhab Syafii' : activeTab === 'Solat' ? 'Ibadah Tracker' : 'Rekod bacaan'}</p>
               <h2>{activeTab}</h2>
             </div>
             {showGuide ? (
@@ -169,9 +163,7 @@ function App() {
           </PrayerSection>
         )}
 
-        {activeTab === 'Puasa' && (
-          <FastingSection fasting={daily.fasting} updateFasting={updateFasting} />
-        )}
+        {activeTab === 'Doa Harian' && <DoaSection />}
 
         {activeTab === 'Al-Quran' && (
           <QuranSection key={selectedDate} tracker={tracker} />
@@ -197,29 +189,6 @@ function App() {
         ))}
       </nav>
     </div>
-  );
-}
-
-function FastingSection({ fasting, updateFasting }) {
-  return (
-    <section className="panel form-panel">
-      <p className="eyebrow">Rekod harian</p>
-      <h3>Rekod puasa</h3>
-      <p className="panel-description">Pilih jenis puasa untuk tarikh yang dipilih.</p>
-      <label>
-        Jenis puasa
-        <select value={fasting.type} onChange={(event) => updateFasting('type', event.target.value)}>
-          <option>Tidak berpuasa</option>
-          <option>Ramadan</option>
-          <option>Puasa sunat</option>
-          <option>Puasa qada</option>
-        </select>
-      </label>
-      <label className="check-row">
-        <input type="checkbox" checked={fasting.completed} onChange={(event) => updateFasting('completed', event.target.checked)} />
-        <span>Puasa selesai direkodkan</span>
-      </label>
-    </section>
   );
 }
 
