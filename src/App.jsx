@@ -73,7 +73,7 @@ function App() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-mark">✦</div>
+          <img className="brand-mark" src="./apple-touch-icon.png?v=2" width="42" height="42" alt="" />
           <div>
             <h1>Ibadah Tracker</h1>
             <p>Catatan amalan harian</p>

@@ -15,12 +15,15 @@ async function checkIcon(path, size) {
   assert.equal(png[25], 2, 'Use an opaque RGB PNG');
 }
 
-test('The iPhone Home Screen icon is a project-relative 180px PNG', async () => {
-  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const link = html.match(/<link\b[^>]*rel="apple-touch-icon"[^>]*>/)?.[0];
-  assert.match(link, /sizes="180x180"/);
-  await checkIcon(link.match(/href="([^"]+)"/)[1], 180);
-});
+for (const [rel, size] of [['apple-touch-icon', 180], ['icon', 48]]) {
+  test(`${rel} is a project-relative ${size}px PNG`, async () => {
+    const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+    const link = html.match(new RegExp(`<link\\b[^>]*rel="${rel}"[^>]*>`))?.[0];
+    assert.ok(link?.includes(`sizes="${size}x${size}"`));
+    assert.match(link, /type="image\/png"/);
+    await checkIcon(link.match(/href="([^"]+)"/)[1], size);
+  });
+}
 
 test('The web manifest points to 192px and 512px PNGs', async () => {
   const manifest = JSON.parse(await readFile(new URL('manifest.webmanifest', root), 'utf8'));

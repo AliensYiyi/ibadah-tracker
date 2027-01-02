@@ -17,7 +17,7 @@ button { cursor: pointer; }
 .mobile-nav { display: none; }
 .sidebar { width: 260px; flex-shrink: 0; padding: 28px 18px; background: #0d4b48; color: #eaf6f2; display: flex; flex-direction: column; }
 .brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 34px; }
-.brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: #c9e8d8; color: #0d4b48; font-size: 23px; }
+.brand-mark { border-radius: 11px; }
 .brand h1 { margin: 0; font: 700 19px 'Playfair Display', serif; }
 .brand p { margin: 4px 0 0; color: #a9d0c4; font-size: 12px; }
 .nav-list { display: grid; gap: 8px; }
