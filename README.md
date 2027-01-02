@@ -111,9 +111,10 @@ Teks bacaan disertakan dalam aplikasi. Pautan rujukan ke Quran.com dan Sunnah.co
 Buka **Wirid & Doa Selepas Solat** dari Utama, Solat atau Zikir. Dalam **Kaifiat Solat**, tekan **Wirid & Doa**.
 
 - **Wirid pendek** mengikut lima langkah dalam gambar rujukan. Mulakan dengan istighfar penuh tiga kali, kemudian doa kesejahteraan, Ayat Kursi, tasbih, tahmid dan takbir masing-masing 33 kali serta tahlil penutup.
-- **Wirid panjang** mengikut 26 langkah [panduan AkuIslam](https://akuislam.com/blog/ibadah/wirid-doa-selepas-solat/). Pilih 3 atau 7 kali pada langkah ketiga. Tekan **Pilih langkah** untuk terus ke bacaan tertentu.
-- **Doa** memaparkan pilihan pertama daripada panduan yang sama bagi kedua-dua versi. Tekan **Baca doa** di akhir wirid atau terus ke tab **Doa**.
-- Tekan **Rumi**, **Maksud** atau **Arab A+** untuk menyesuaikan paparan. Ejaan Rumi membantu bacaan. Rujuk teks Arab untuk sebutan dan semak pautan rujukan bagi setiap langkah.
+- **Wirid panjang** mengikut 26 langkah [panduan AkuIslam](https://akuislam.com/blog/ibadah/wirid-doa-selepas-solat/). Pilih 3 atau 7 kali pada langkah ketiga.
+- Tekan **Langkah** untuk terus ke bacaan tertentu dalam kedua-dua versi. Pada langkah keempat wirid pendek, pilih **Tasbih**, **Tahmid** atau **Takbir**. Setiap bacaan mempunyai kaunter sendiri.
+- **Doa** memaparkan pilihan pertama daripada panduan yang sama bagi kedua-dua versi. Tekan **Baca doa** di akhir wirid atau terus ke tab **Doa**. Tatal untuk membaca kesemua sembilan bahagian atau tekan **Pilih bahagian** untuk melompat ke bahagian tertentu.
+- Tekan **Aa** untuk memilih **Rumi**, **Maksud** atau **Arab A+**. Ejaan Rumi membantu bacaan. Rujuk teks Arab untuk sebutan dan semak pautan rujukan bagi setiap langkah.
 
 Gunakan **+1** untuk mengira dan **−** untuk membetulkan kiraan. Menutup pembaca dengan **×** mengekalkan kedudukan dan kiraan setiap versi selagi aplikasi belum dimuat semula. **Mula semula** dan **Selesai** mengosongkan sesi versi aktif sahaja. Bacaan yang sudah dikira kekal dalam rekod Zikir. Rekod solat dan qada tidak berubah.
 

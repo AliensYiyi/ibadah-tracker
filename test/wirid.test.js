@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { passages } from '../src/wirid/quran.js';
 import { akuIslamUrl, pendek, panjang, sequences } from '../src/wirid/readings.js';
 import { doa } from '../src/wirid/doa.js';
-import { getReading, newSession, updateSession } from '../src/wirid/session.js';
+import { getReading, newSession, updateSession, wiridStep } from '../src/wirid/session.js';
 
 const change = (state, type, value) => updateSession(state, { type, value });
 const count = (state, line = 0, by = 1) => updateSession(state, { type: 'count', line, by });
@@ -123,4 +123,43 @@ test('Jumping cannot leave the current sequence or change the guide while in the
   assert.equal(change(end, 'jump', 2), end);
   assert.equal(count(end), end);
   assert.equal(getReading(change(end, 'back')).entry, pendek[0]);
+});
+
+test('The reader visits all three sets of 33 in both directions without recording a tap', () => {
+  let s = change(newSession(), 'jump', 2);
+  const move = type => {
+    const { next, change } = wiridStep(s, { type, byPart: true });
+    assert.equal(change, undefined);
+    s = next;
+    const { index, part } = getReading(s);
+    return [index, part];
+  };
+  assert.deepEqual(move('next'), [3, 0]);
+  assert.deepEqual(move('next'), [3, 1]);
+  assert.deepEqual(move('next'), [3, 2]);
+  assert.deepEqual(move('next'), [4, 0]);
+  assert.deepEqual(move('back'), [3, 2]);
+  assert.deepEqual(move('back'), [3, 1]);
+  assert.deepEqual(move('back'), [3, 0]);
+  assert.deepEqual(move('back'), [2, 0]);
+  assert.deepEqual(getReading(s).counts, {});
+});
+
+test('Selecting a short wirid part keeps its counter and position across guides and doa', () => {
+  const start = newSession();
+  assert.equal(change(start, 'part', 2), start);
+  let s = change(start, 'jump', 3);
+  for (const invalid of [-1, 0.5, 3, '1']) assert.equal(change(s, 'part', invalid), s);
+  s = change(count(s), 'part', 1);
+  const tap = wiridStep(s, { type: 'count', line: getReading(s).part, by: 1 });
+  assert.deepEqual(tap.change, { type: 'wirid', name: 'Tahmid', by: 1 });
+  s = change(tap.next, 'select', 'doa');
+  assert.equal(change(s, 'part', 0), s);
+  s = change(s, 'select', 'panjang');
+  assert.equal(getReading(s).part, 0);
+  s = change(s, 'select', 'pendek');
+  assert.equal(getReading(s).part, 1);
+  assert.deepEqual(getReading(s).counts, { Tasbih: 1, Tahmid: 1 });
+  assert.equal(getReading(change(s, 'jump', 4)).part, 0);
+  assert.equal(getReading(change(s, 'restart')).part, 0);
 });

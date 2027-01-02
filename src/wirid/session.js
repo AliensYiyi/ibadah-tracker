@@ -2,7 +2,7 @@ import { sequences } from './readings.js';
 import { doa } from './doa.js';
 
 function newProgress() {
-  return { index: 0, counts: {}, repetitions: 3 };
+  return { index: 0, part: 0, counts: {}, repetitions: 3 };
 }
 
 export function newSession() {
@@ -19,8 +19,9 @@ export function getReading(state) {
 // Keep each guide’s position and repetition limit separate from the daily totals.
 export function updateSession(state, action) {
   const { mode, praying } = state;
-  const { index, entry, last, total, counts, repetitions } = getReading(state);
+  const { index, entry, last, total, counts, repetitions, part } = getReading(state);
   const update = patch => ({ ...state, [mode]: { ...state[mode], ...patch } });
+  const grouped = entry.id === 'zikir';
 
   switch (action.type) {
     case 'select':
@@ -29,13 +30,20 @@ export function updateSession(state, action) {
       return { ...state, mode: action.value, praying: false };
     case 'jump':
       if (praying || !Number.isInteger(action.value) || action.value < 0 || action.value >= total) return state;
-      return update({ index: action.value });
+      return update({ index: action.value, part: 0 });
+    case 'part':
+      if (!grouped || !Number.isInteger(action.value) || !entry.lines[action.value]) return state;
+      return update({ part: action.value });
     case 'next':
       if (praying) return state;
-      return last ? { ...state, praying: true } : update({ index: index + 1 });
-    case 'back':
+      if (action.byPart && grouped && part < entry.lines.length - 1) return update({ part: part + 1 });
+      return last ? { ...state, praying: true } : update({ index: index + 1, part: 0 });
+    case 'back': {
       if (praying) return { ...state, praying: false };
-      return update({ index: Math.max(0, index - 1) });
+      if (action.byPart && grouped && part > 0) return update({ part: part - 1 });
+      const prev = sequences[mode][index - 1];
+      return update({ index: Math.max(0, index - 1), part: action.byPart && prev?.id === 'zikir' ? prev.lines.length - 1 : 0 });
+    }
     case 'target': {
       if (!entry.targets?.includes(action.value)) return state;
       const key = entry.lines[0].label;
