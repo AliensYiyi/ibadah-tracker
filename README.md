@@ -88,6 +88,14 @@ Tekan **Kaifiat Solat** pada tab **Utama** atau **Solat**. Membuka panduan tidak
 
 Setiap bacaan Arab disertakan maksud ringkas yang ditulis untuk aplikasi ini. Tekan **Rujukan** untuk menyemak sumber termasuk e-Muallaf dan e-Solat JAKIM, Panduan Qiamullail JAKIM serta huraian daripada pejabat mufti. Nombor halaman PDF mengira kulit buku sebagai halaman pertama. Pautan sumber memerlukan sambungan internet.
 
+## Zikir harian
+
+- Tekan nama zikir di atas kaunter untuk melihat **Senarai zikir**. Pilih satu bacaan atau gunakan **Tambah zikir sendiri**.
+- Tekan bulatan **Tekan +1** untuk setiap bacaan. Jika sudah membaca beberapa kali, masukkan bilangan itu dalam **Bilangan dibaca** dan tekan **+ Tambah**. Contohnya, 10 bacaan baharu akan menambah kiraan sedia ada sebanyak 10.
+- Tekan **Sasaran** untuk menukar sasaran peribadi bagi zikir dan tarikh pilihan. Kiraan boleh melebihi sasaran. **Tolak** dan **Reset** hanya mengubah bacaan yang dicatat sendiri untuk zikir itu.
+- Kaunter dalam wirid pendek dan panjang menambah jumlah harian mengikut jenis zikir pada tarikh yang dipilih. Betulkan kesilapan dengan butang **−** dalam sesi wirid itu. Membuka panduan atau menukar langkah tidak menambah bacaan.
+- **Utama** menunjukkan jumlah semua zikir pada tarikh pilihan. Rekod lama dan sasaran asal dikekalkan mengikut nama zikir yang tersimpan pada hari tersebut.
+
 ## Wirid & Doa Selepas Solat
 
 Buka **Wirid & Doa Selepas Solat** dari Utama, Solat atau Zikir. Dalam **Kaifiat Solat**, tekan **Wirid & Doa**.
@@ -97,7 +105,7 @@ Buka **Wirid & Doa Selepas Solat** dari Utama, Solat atau Zikir. Dalam **Kaifiat
 - **Doa** memaparkan pilihan pertama daripada panduan yang sama bagi kedua-dua versi. Tekan **Baca doa** di akhir wirid atau terus ke tab **Doa**.
 - Tekan **Rumi**, **Maksud** atau **Arab A+** untuk menyesuaikan paparan. Ejaan Rumi membantu bacaan. Rujuk teks Arab untuk sebutan dan semak pautan rujukan bagi setiap langkah.
 
-Gunakan **+1** untuk mengira dan **−** untuk membetulkan kiraan. Menutup pembaca dengan **×** mengekalkan kedudukan dan kiraan setiap versi selagi aplikasi belum dimuat semula. **Mula semula** dan **Selesai** mengosongkan sesi versi aktif sahaja. Kiraan ini tidak mengubah rekod zikir harian, solat atau qada.
+Gunakan **+1** untuk mengira dan **−** untuk membetulkan kiraan. Menutup pembaca dengan **×** mengekalkan kedudukan dan kiraan setiap versi selagi aplikasi belum dimuat semula. **Mula semula** dan **Selesai** mengosongkan sesi versi aktif sahaja. Bacaan yang sudah dikira kekal dalam rekod Zikir. Rekod solat dan qada tidak berubah.
 
 ## Simpan ke Home Screen iPhone
 

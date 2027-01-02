@@ -16,7 +16,7 @@ export function getReading(state) {
   return { ...progress, entry, total: steps.length, last: progress.index === steps.length - 1 };
 }
 
-// The two guides can be browsed independently. Neither one writes to the daily tracker.
+// Keep each guide’s position and repetition limit separate from the daily totals.
 export function updateSession(state, action) {
   const { mode, praying } = state;
   const { index, entry, last, total, counts, repetitions } = getReading(state);
@@ -55,4 +55,15 @@ export function updateSession(state, action) {
     default:
       return state;
   }
+}
+
+// Only a successful counter press contributes to the daily record. Resets,
+// navigation and a change from 7 to 3 repetitions are not new readings.
+export function wiridStep(state, action) {
+  const next = updateSession(state, action);
+  if (action.type !== 'count' || state === next) return { next };
+  const { entry, counts } = getReading(state);
+  const name = entry.lines[action.line].label;
+  const by = getReading(next).counts[name] - (counts[name] ?? 0);
+  return { next, change: by ? { type: 'wirid', name, by } : null };
 }

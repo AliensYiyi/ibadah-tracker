@@ -185,3 +185,28 @@ test('An unavailable schedule still allows changing zone and retrying', () => {
   assert.match(page, /Tukar kawasan/);
   assert.doesNotMatch(page, /class="time-list"/);
 });
+
+const { default: DhikrSection } = await vite.ssrLoadModule('/src/zikir/DhikrSection.jsx');
+const { WiridContent } = await vite.ssrLoadModule('/src/wirid/Wirid.jsx');
+const { newSession } = await import('../src/wirid/session.js');
+
+test('Zikir, Wirid and Utama display the per-type and combined daily counts consistently', () => {
+  const daily = createDailyData({ dhikr: { name: 'Istighfar', entries: [
+    { name: 'Istighfar', manual: 10, wirid: 3, target: 50 },
+    { name: 'Tasbih', manual: 0, wirid: 33 },
+  ] } });
+  const page = render(DhikrSection, { dhikr: daily.dhikr });
+  assert.match(page, /Tambah satu Istighfar/);
+  assert.match(page, /Ubah sasaran Istighfar, 50 kali/);
+  assert.match(page, /Astaghfirullah/);
+  assert.match(page, /aria-label="Bilangan dibaca"/);
+  assert.match(page, /<b>10<\/b> sendiri/);
+  assert.match(page, /<b>3<\/b> daripada wirid/);
+  assert.match(page, /Jumlah <strong>46 kali/);
+  assert.equal(page.match(/class="zk-option"/g).length, 10);
+  const guide = render(WiridContent, { state: newSession(), dhikr: daily.dhikr, day: 'hari ini' });
+  assert.match(guide, /Zikir hari ini · Istighfar <strong>13 kali/);
+  const main = home({ [today]: daily });
+  assert.match(main, /2 jenis zikir/);
+  assert.match(main, /46 kali/);
+});

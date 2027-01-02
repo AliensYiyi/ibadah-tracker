@@ -1,15 +1,16 @@
-import { useReducer, useState } from 'react';
+import { useState } from 'react';
+import { getCount } from '../zikir/counts.js';
 import { akuIslamUrl, muftiUrl, sequences } from './readings.js';
-import { newSession, getReading, updateSession } from './session.js';
+import { newSession, getReading, wiridStep } from './session.js';
 import { Beads } from '../AppIcons.jsx';
 import './wirid.css';
 
-export function WiridButton({ onClick }) {
+export function WiridButton({ onClick, subtitle = 'Wirid pendek atau panjang' }) {
   return (
     <button type="button" className="wirid-entry" aria-haspopup="dialog" aria-controls="wirid"
       onClick={onClick}>
       <span className="wirid-icon"><Beads /></span>
-      <span><strong>Wirid &amp; Doa Selepas Solat</strong><small>Wirid pendek atau panjang</small></span>
+      <span><strong>Wirid &amp; Doa Selepas Solat</strong><small>{subtitle}</small></span>
       <span aria-hidden="true">›</span>
     </button>
   );
@@ -27,7 +28,7 @@ function Counter({ name, count, limit, onChange }) {
   );
 }
 
-function Passage({ line, options, limit, count, onChange }) {
+function Passage({ line, options, limit, count, onChange, daily, day, saveError }) {
   return (
     <div className="wirid-passage">
       {line.label && (
@@ -40,6 +41,10 @@ function Passage({ line, options, limit, count, onChange }) {
       {options.rumi && <p className="wirid-rumi">{line.rumi}</p>}
       {options.meaning && <p className="wirid-meaning">{line.ms}</p>}
       {limit && <Counter name={line.label} count={count} limit={limit} onChange={onChange} />}
+      {limit && daily && <p className="wirid-daily">
+        {saveError ? 'Semak rekod Zikir. Kiraan mungkin belum disimpan.' :
+          <>Zikir {day} · {line.label} <strong>{daily.manual + daily.wirid} kali</strong></>}
+      </p>}
     </div>
   );
 }
@@ -76,7 +81,7 @@ function Sources({ entry, mode }) {
   );
 }
 
-export function WiridContent({ state, dispatch, onClose }) {
+export function WiridContent({ state, dispatch, onClose, dhikr, day, saveError }) {
   const [options, setOptions] = useState({ rumi: true, meaning: true, large: false });
   const [confirmReset, setConfirmReset] = useState(false);
   const { mode, praying } = state;
@@ -137,6 +142,7 @@ export function WiridContent({ state, dispatch, onClose }) {
         {entry.lines.map((line, i) => (
           <Passage key={i} line={line} options={options} count={counts[line.label] ?? 0}
             limit={entry.targets ? repetitions : line.count}
+            daily={line.count && dhikr && getCount(dhikr, line.label)} day={day} saveError={saveError}
             onChange={by => dispatch({ type: 'count', line: i, by })} />
         ))}
         {entry.imam && <details className="wirid-sources">
@@ -147,7 +153,7 @@ export function WiridContent({ state, dispatch, onClose }) {
         {!praying && (
           <div className="wirid-reset">
             {confirmReset ? <>
-              <p>Mulakan wirid {mode} dari awal dan kosongkan kiraannya?</p>
+              <p>Mulakan wirid {mode} dari awal? Rekod Zikir harian kekal.</p>
               <button type="button" onClick={() => setConfirmReset(false)}>Batal</button>
               <button type="button" onClick={() => navigate('restart')}>Ya, mula semula</button>
             </> : <button type="button" onClick={() => setConfirmReset(true)}>Mula semula</button>}
@@ -165,11 +171,28 @@ export function WiridContent({ state, dispatch, onClose }) {
   );
 }
 
-export default function WiridReader({ dialogRef }) {
-  const [state, dispatch] = useReducer(updateSession, undefined, newSession);
+function WiridSession({ record, ...props }) {
+  const [state, setState] = useState(newSession);
+
+  function dispatch(action) {
+    const { next, change } = wiridStep(state, action);
+    setState(next);
+    // Write once in the event handler, outside React reducers and effects.
+    if (change) record(change);
+  }
+
+  return <WiridContent {...props} state={state} dispatch={dispatch} />;
+}
+
+const dateFormat = new Intl.DateTimeFormat('ms-MY', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+export default function WiridReader({ dialogRef, tracker, record }) {
+  const { selectedDate, history, daily, saveError } = tracker;
+  const day = selectedDate === history.today ? 'hari ini' : dateFormat.format(new Date(selectedDate));
   return (
     <dialog id="wirid" className="wirid-dialog" ref={dialogRef} aria-labelledby="wirid-title">
-      <WiridContent state={state} dispatch={dispatch} onClose={() => dialogRef.current.close()} />
+      <WiridSession key={selectedDate} record={record} dhikr={daily.dhikr} day={day} saveError={saveError}
+        onClose={() => dialogRef.current.close()} />
     </dialog>
   );
 }

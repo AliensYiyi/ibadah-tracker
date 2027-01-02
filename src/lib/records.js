@@ -1,3 +1,4 @@
+import { readDhikr } from '../zikir/counts.js';
 import { prayerMap, qadaCount, validDate } from './prayers.js';
 
 export const recordPrefix = 'ibadah-tracker-daily-';
@@ -13,7 +14,7 @@ export function createDailyData(saved = {}) {
     qada: prayerMap((name) => qadaCount(saved.qada?.[name])),
     fasting: { type: 'Tidak berpuasa', completed: false, ...saved.fasting },
     quran: { surah: '', pages: '', note: '', ...saved.quran },
-    dhikr: { name: 'Istighfar', target: 100, count: 0, ...saved.dhikr },
+    dhikr: readDhikr(saved.dhikr),
   };
 }
 

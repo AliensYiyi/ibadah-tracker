@@ -65,16 +65,6 @@ input:focus, select:focus, textarea:focus { border-color: #61ae96; box-shadow: 0
 .check-row { display: flex !important; grid-template-columns: none !important; align-items: center; gap: 9px !important; }
 .check-row input { width: 17px; height: 17px; accent-color: #18816f; }
 .saved-message { color: #32846f; background: #eef9f2; padding: 11px 13px; border-radius: 10px; font-size: 13px; }
-.counter-box { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 17px; border-radius: 14px; background: #f1faf5; }
-.counter-label { display: block; color: #77938b; font-size: 12px; margin-bottom: 5px; }
-.counter-box strong { font-size: 25px; color: #16685e; }
-.counter-actions { display: flex; gap: 8px; }
-.primary-button, .secondary-button { border: 0; border-radius: 10px; padding: 10px 13px; font-weight: 700; font-size: 12px; }
-.primary-button { color: white; background: #167b6e; }
-.secondary-button { color: #29695e; background: #dcefe7; }
-.progress-bar { height: 10px; overflow: hidden; border-radius: 99px; background: #e3eeea; }
-.progress-bar span { display: block; height: 100%; border-radius: inherit; background: #41a888; transition: width .2s ease; }
-.progress-text { margin: 0; color: #829b93; font-size: 12px; }
 
 @media (max-width: 850px) {
   .app-shell { display: block; min-height: 100dvh; }
@@ -105,9 +95,6 @@ input:focus, select:focus, textarea:focus { border-color: #61ae96; box-shadow: 0
   .qada-row { align-items: center; padding: 10px; gap: 6px; }
   .qada-row > div:first-child { min-width: 0; }
   .qada-counter { flex-shrink: 0; }
-  .counter-box { align-items: start; flex-direction: column; }
-  .counter-actions { width: 100%; }
-  .counter-actions button { flex: 1; min-height: 44px; }
   .form-panel input, .form-panel select, .form-panel textarea { min-height: 44px; }
 }
 

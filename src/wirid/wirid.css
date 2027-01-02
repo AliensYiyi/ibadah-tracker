@@ -188,3 +188,6 @@ body:has(.wirid-dialog[open]) { overflow: hidden; }
   .wirid-footer { padding-block: 6px; }
   .wirid-footer button { min-height: 44px; }
 }
+
+.wirid-passage .wirid-daily { margin: 9px 0 0; color: #46685f; font-size: .83rem; text-align: center; }
+.wirid-daily strong { color: #116757; }

@@ -7,6 +7,8 @@ import Home from './home/Home.jsx';
 import PrayerGuide, { GuideButton } from './guide/PrayerGuide.jsx';
 import WiridReader, { WiridButton } from './wirid/Wirid.jsx';
 import QuranSection from './quran/QuranSection.jsx';
+import DhikrSection from './zikir/DhikrSection.jsx';
+import { updateDhikr } from './zikir/counts.js';
 
 const navItems = [
   ['Utama', HomeIcon],
@@ -69,19 +71,9 @@ function App() {
     }));
   };
 
-  const addDhikr = () => {
-    setDaily((current) => ({
-      ...current,
-      dhikr: { ...current.dhikr, count: Number(current.dhikr.count) + 1 },
-    }));
-  };
-
-  const resetDhikr = () => {
-    setDaily((current) => ({
-      ...current,
-      dhikr: { ...current.dhikr, count: 0 },
-    }));
-  };
+  function recordDhikr(action) {
+    setDaily(current => ({ ...current, dhikr: updateDhikr(current.dhikr, action) }));
+  }
 
   return (
     <div className="app-shell">
@@ -117,7 +109,7 @@ function App() {
         {activeTab !== 'Utama' && (
           <header className={`topbar ${currentMenu === 'Solat' ? 'solat-header' : ''}`}>
             <div>
-              <p className="eyebrow">{showGuide ? 'Mazhab Syafii' : activeTab === 'Al-Quran' ? 'Rekod bacaan' : activeTab === 'Solat' ? 'Ibadah Tracker' : 'Selamat datang'}</p>
+              <p className="eyebrow">{showGuide ? 'Mazhab Syafii' : ['Al-Quran', 'Zikir'].includes(activeTab) ? 'Rekod bacaan' : activeTab === 'Solat' ? 'Ibadah Tracker' : 'Selamat datang'}</p>
               <h2>{activeTab}</h2>
             </div>
             {showGuide ? (
@@ -186,12 +178,11 @@ function App() {
         )}
 
         {activeTab === 'Zikir' && (
-          <DhikrSection dhikr={daily.dhikr} setDaily={setDaily} addDhikr={addDhikr} resetDhikr={resetDhikr}
-            openWirid={openWirid} />
+          <DhikrSection key={selectedDate} dhikr={daily.dhikr} record={recordDhikr} openWirid={openWirid} />
         )}
       </main>
 
-      <WiridReader dialogRef={wiridDialog} />
+      <WiridReader dialogRef={wiridDialog} tracker={tracker} record={recordDhikr} />
       <nav className="mobile-nav" aria-label="Navigasi telefon">
         {navItems.map(([label, Icon]) => (
           <button
@@ -228,47 +219,6 @@ function FastingSection({ fasting, updateFasting }) {
         <input type="checkbox" checked={fasting.completed} onChange={(event) => updateFasting('completed', event.target.checked)} />
         <span>Puasa selesai direkodkan</span>
       </label>
-    </section>
-  );
-}
-
-function DhikrSection({ dhikr, setDaily, addDhikr, resetDhikr, openWirid }) {
-  const percentage = dhikr.target ? Math.min(100, Math.round((dhikr.count / dhikr.target) * 100)) : 0;
-
-  return (
-    <section className="panel form-panel">
-      <p className="eyebrow">Rekod bacaan</p>
-      <h3>Zikir</h3>
-      <WiridButton onClick={openWirid} />
-      <label>
-        Jenis zikir
-        <input
-          value={dhikr.name}
-          onChange={(event) => setDaily((current) => ({ ...current, dhikr: { ...current.dhikr, name: event.target.value } }))}
-          placeholder="Contoh: Istighfar"
-        />
-      </label>
-      <label>
-        Sasaran bacaan
-        <input
-          type="number"
-          min="1"
-          value={dhikr.target}
-          onChange={(event) => setDaily((current) => ({ ...current, dhikr: { ...current.dhikr, target: Number(event.target.value) } }))}
-        />
-      </label>
-      <div className="counter-box">
-        <div>
-          <span className="counter-label">Jumlah sekarang</span>
-          <strong>{dhikr.count} / {dhikr.target}</strong>
-        </div>
-        <div className="counter-actions">
-          <button className="secondary-button" onClick={resetDhikr}>Reset</button>
-          <button className="primary-button" onClick={addDhikr}>+1 Zikir</button>
-        </div>
-      </div>
-      <div className="progress-bar"><span style={{ width: `${percentage}%` }} /></div>
-      <p className="progress-text">{percentage}% daripada sasaran telah dicapai.</p>
     </section>
   );
 }

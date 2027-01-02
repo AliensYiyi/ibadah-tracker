@@ -109,11 +109,13 @@ function Activities({ daily, book, date, changeTab }) {
   const read = total > 0 ? total.toLocaleString('en-MY') + ' ayat' :
     pages > 0 ? pages + ' muka surat' : '0 ayat';
   const { dhikr, fasting } = daily;
+  const recorded = dhikr.entries.filter(item => item.manual + item.wirid > 0);
+  const zikirLabel = recorded.length > 1 ? recorded.length + ' jenis zikir' : recorded[0]?.name ?? 'Pilih zikir';
   return (
     <section className="home-card home-activities" aria-label="Amalan harian">
       <Activity title="Al-Quran" icon={<BookIcon />} subtitle={'Streak ' + book.streak + ' hari'}
         value={read} onClick={() => changeTab('Al-Quran')} />
-      <Activity title="Zikir" icon={<Beads />} subtitle={dhikr.name}
+      <Activity title="Zikir" icon={<Beads />} subtitle={zikirLabel}
         value={dhikr.count + ' kali'} onClick={() => changeTab('Zikir')} />
       <Activity title="Puasa" icon={<MoonIcon />}
         value={fasting.completed ? fasting.type : 'Belum direkodkan'} onClick={() => changeTab('Puasa')} />

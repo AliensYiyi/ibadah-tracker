@@ -1,0 +1,153 @@
+.zk-page {
+  --leaf: #116656;
+  --ink: #133f3a;
+  --line: #dfebe5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  max-width: 600px;
+  margin-inline: auto;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.zk-page :is(h3, p) { margin: 0; }
+.zk-page :is(button, summary, input) { touch-action: manipulation; min-height: 44px; }
+.zk-page :where(button:not(.wirid-entry)) { color: inherit; font-weight: 700; background: transparent; padding: 0; border: 0; }
+.zk-page button:disabled { cursor: default; }
+.zk-page :is(button, summary, input):focus-visible { outline: 3px solid #db9e40; outline-offset: 2px; }
+.zk-card, .zk-list {
+  background: white;
+  border-radius: 21px;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px #0c473906;
+  overflow: hidden;
+}
+.zk-face {
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 100% 100%, #1e968383, transparent 67%),
+    radial-gradient(ellipse at 0 40%, #137668, transparent 65%),
+    #0b4745;
+  padding: 13px clamp(12px, 4vw, 23px) 18px;
+  text-align: center;
+}
+.zk-toolbar, .zk-breakdown, .zk-heading, .zk-complete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.zk-toolbar button { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.zk-toolbar button svg { flex: none; }
+.zk-toolbar button:first-child {
+  background: #ffffff1a;
+  border: 1px solid #ffffff34;
+  padding: 5px 11px;
+  border-radius: 13px;
+  font-size: .95rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.zk-toolbar button:first-child svg { width: 17px; height: 17px; transform: rotate(90deg); }
+.zk-toolbar button:last-child { flex-shrink: 0; color: #d5f3e7; font-size: .84rem; }
+.zk-phrase { margin: 9px 0 13px; overflow-wrap: anywhere; }
+.zk-phrase p { font: 400 2.1rem/1.7 'Geeza Pro', 'Traditional Arabic', serif; }
+.zk-phrase p.long { font-size: 1.7rem; }
+.zk-phrase h3 { font: 600 1rem/1.4 'DM Sans', sans-serif; color: #e5f8ef; }
+.zk-phrase h3:only-child { font-size: 1.38rem; padding: 8px 0; }
+.zk-controls {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr min(45vw, 178px) 1fr;
+  justify-items: center;
+  max-width: 390px;
+  margin: auto;
+}
+.zk-controls .zk-dial {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-size: clamp(14px, 4.2vw, 16px);
+  isolation: isolate;
+}
+.zk-dial svg { width: 100%; position: absolute; inset: 0; z-index: -1; filter: drop-shadow(0 5px 8px #042f2d36); }
+.zk-dial strong { color: #0c5149; line-height: 1.15; letter-spacing: -.035em; }
+.zk-dial span { color: #267465; font-size: .89em; font-weight: 700; }
+.zk-dial:active { transform: scale(.96); }
+.zk-dial:active circle:last-child { fill: #e4f5e7; }
+.zk-controls .zk-side { display: grid; justify-items: center; gap: 7px; color: #d9f4e9; font-size: .8rem; }
+.zk-side span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #ffffff54;
+  background: #ffffff13;
+  color: white;
+  font-size: 1.1rem;
+  border-radius: 50%;
+}
+.zk-side:disabled { opacity: .55; }
+.zk-side:active:not(:disabled) span { background: #ffffff38; }
+.zk-face .zk-breakdown { margin-top: 16px; justify-content: center; font-size: .855rem; color: #d4eee5; flex-wrap: wrap; }
+.zk-breakdown b { color: #fff; }
+.zk-breakdown span + span::before { content: '•'; color: #f2ce80; margin-right: 8px; }
+.zk-complete { justify-content: center; color: #ffe09c; font-weight: 700; font-size: .85rem; padding-top: 9px; }
+.zk-complete svg, .zk-radio svg { width: 17px; height: 17px; }
+.zk-form { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; }
+.zk-form input { flex: 1; min-width: 60px; width: 100%; font-size: 16px; background: #f8fbf9; }
+.zk-form input::placeholder { color: #5e7971; }
+.zk-form button:last-of-type, .zk-reset button:last-of-type {
+  background: var(--leaf);
+  color: #fff;
+  padding: 0 15px;
+  border-radius: 12px;
+  font-size: .91rem;
+}
+.zk-form button:disabled { opacity: .6; }
+.zk-form small { color: #923d24; width: 100%; text-align: left; }
+.zk-face .zk-form, .zk-reset { padding: 10px; border-radius: 14px; background: white; color: var(--ink); margin-top: 12px; }
+.zk-reset { font-size: .89rem; line-height: 1.55; overflow-wrap: anywhere; }
+.zk-reset p { margin-bottom: 10px; }
+.zk-reset button { margin-inline: 7px; }
+.zk-list { scroll-margin-top: 14px; padding: 0 12px; outline: none; }
+.zk-heading { padding: 18px 4px 14px; flex-wrap: wrap; }
+.zk-heading h3 { font: 700 1.2rem 'Playfair Display', Georgia, serif; }
+.zk-heading span { font-size: .84rem; color: #526f67; }
+.zk-heading strong { color: var(--leaf); }
+.zk-list .zk-option {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 11px;
+  align-items: center;
+  padding: 12px 10px;
+  border-radius: 14px;
+  text-align: left;
+  font-size: .96rem;
+  overflow-wrap: anywhere;
+}
+.zk-option[aria-pressed="true"] { background: #e7f6ef; color: var(--leaf); }
+.zk-option:active { background: #f1f9f6; }
+.zk-radio { border: 1.5px solid #aac4bc; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; }
+.zk-option[aria-pressed="true"] .zk-radio { color: white; background: var(--leaf); border-color: transparent; }
+.zk-option small { display: block; margin-top: 3px; color: #526f67; font-size: .81rem; font-weight: 500; line-height: 1.35; }
+.zk-value { text-align: right; color: var(--leaf); font-size: .9rem; max-width: 9em; }
+.zk-custom { margin-top: 6px; padding: 4px; border-top: 1px solid var(--line); }
+.zk-custom summary { font-weight: 700; cursor: pointer; font-size: .91rem; padding: 13px 4px; color: var(--leaf); }
+.zk-custom .zk-form { padding: 2px 0 12px; }
+@media (max-width: 360px) {
+  .zk-form { padding: 11px; }
+  .zk-toolbar button:first-child, .zk-form button:last-of-type { font-size: .845rem; padding-inline: 9px; }
+  .zk-toolbar button:last-child { font-size: .78rem; }
+  .zk-list .zk-option { padding-inline: 6px; gap: 8px; }
+  .zk-breakdown { font-size: .8rem; }
+}
